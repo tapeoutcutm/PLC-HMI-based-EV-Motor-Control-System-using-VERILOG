@@ -4,7 +4,6 @@ on:
   push:
   workflow_dispatch:
 
-# ✅ Required for GitHub Pages deployment
 permissions:
   contents: read
   pages: write
@@ -23,6 +22,7 @@ jobs:
         with:
           pdk: sky130
           tools-ref: ttsky25a
+          artifact-name: gds-artifact   # 👈 rename to avoid github-pages conflict
 
   precheck:
     needs: gds
@@ -66,8 +66,8 @@ jobs:
         with:
           pdk: sky130
           tools-ref: ttsky25a
+          artifact-name: github-pages   # 👈 only viewer produces this
 
-      # Debug only (optional) — does not conflict
       - name: List viewer contents
         run: ls -la viewer || true
 
